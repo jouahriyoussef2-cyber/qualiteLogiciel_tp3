@@ -3,6 +3,7 @@ package ma.est.hotelservices.service;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
@@ -17,8 +18,10 @@ public class ReservationService {
 
     public ReservationService(DisponibiliteService disponibiliteService,
                               NotificationService notificationService) {
-        this.disponibiliteService = disponibiliteService;
-        this.notificationService = notificationService;
+        this.disponibiliteService = Objects.requireNonNull(disponibiliteService,
+                "Le service de disponibilité est obligatoire.");
+        this.notificationService = Objects.requireNonNull(notificationService,
+                "Le service de notification est obligatoire.");
     }
 
     public Reservation reserver(Chambre chambre, Demande demande, String idClient) {
@@ -72,11 +75,11 @@ public class ReservationService {
     }
 
     private Reservation trouver(String idReservation) {
-        if (reservations.size() == 0) {
+        if (idReservation == null || reservations.isEmpty()) {
             return null;
         }
         for (Reservation reservation : reservations) {
-            if (reservation.getId() == idReservation) {
+            if (reservation.getId().equals(idReservation)) {
                 return reservation;
             }
         }

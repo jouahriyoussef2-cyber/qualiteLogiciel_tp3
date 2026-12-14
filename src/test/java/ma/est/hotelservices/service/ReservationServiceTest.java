@@ -106,6 +106,14 @@ class ReservationServiceTest {
     }
 
     @Test
+    void identifiantEquivalentConstruitSeparrementDoitRetrouverReservation() {
+        Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
+        String idEquivalent = new String(reservation.getId());
+
+        assertSame(reservation, service.consulter(idEquivalent, "C01", false));
+    }
+
+    @Test
     void proprietairePeutAnnulerEtEstNotifie() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
