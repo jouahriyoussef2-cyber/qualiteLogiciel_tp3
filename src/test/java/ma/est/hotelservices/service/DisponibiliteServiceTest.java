@@ -78,6 +78,12 @@ class DisponibiliteServiceTest {
         assertTrue(service.disponible(chambre, demande(8, 12, 2), null));
     }
 
+    @Test
+    void reservationNulleDansLaListeNeDoitPasFaireEchouerLeCalcul() {
+        assertTrue(service.disponible(chambre, demande(8, 12, 2),
+                java.util.Arrays.asList((Reservation) null)));
+    }
+
     private Demande demande(int jourArrivee, int jourDepart, int personnes) {
         return new Demande(LocalDate.of(2027, 6, jourArrivee),
                 LocalDate.of(2027, 6, jourDepart), personnes);

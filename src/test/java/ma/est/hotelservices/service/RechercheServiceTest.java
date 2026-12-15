@@ -68,4 +68,12 @@ class RechercheServiceTest {
     void convertirCapaciteInvalide() {
         assertEquals(0, service.convertirCapacite("invalide"));
     }
+
+    @Test
+    @DisplayName("Une capacité nulle ou non positive retourne zéro")
+    void convertirCapaciteNulleOuNonPositive() {
+        assertEquals(0, service.convertirCapacite(null));
+        assertEquals(0, service.convertirCapacite("0"));
+        assertEquals(0, service.convertirCapacite("-2"));
+    }
 }

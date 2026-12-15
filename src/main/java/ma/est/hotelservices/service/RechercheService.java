@@ -1,7 +1,6 @@
 package ma.est.hotelservices.service;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
@@ -14,24 +13,29 @@ public class RechercheService {
                                     List<Reservation> reservations,
                                     DisponibiliteService disponibiliteService) {
         List<Chambre> resultat = new ArrayList<>();
-        if (chambres == null || disponibiliteService == null
-                || demande == null || !demande.datesValides()) {
+        if (!parametresValides(chambres, demande, disponibiliteService)) {
             return resultat;
         }
 
-        // Ce commentaire pédagogique volontairement long permet d'observer une règle de longueur de ligne dans le rapport Checkstyle sans modifier le comportement du service.
         for (Chambre chambre : chambres) {
-            if (disponibiliteService.disponible(chambre, demande, reservations))
+            if (disponibiliteService.disponible(chambre, demande, reservations)) {
                 resultat.add(chambre);
+            }
         }
         return resultat;
     }
 
+    private boolean parametresValides(List<Chambre> chambres, Demande demande,
+                                      DisponibiliteService disponibiliteService) {
+        return chambres != null && disponibiliteService != null
+                && demande != null && demande.datesValides();
+    }
+
     public int convertirCapacite(String texte) {
         try {
-            return Integer.parseInt(texte);
+            int capacite = Integer.parseInt(texte);
+            return capacite > 0 ? capacite : 0;
         } catch (NumberFormatException e) {
-            e.printStackTrace();
             return 0;
         }
     }
